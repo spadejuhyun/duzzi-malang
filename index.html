@@ -259,8 +259,8 @@
     if (dragging) {
       // pull like mochi: gaussian around grab point, bottom stays stuck to the floor
       let dx = cx - gx, dy = cy - gy;
-      const L = Math.hypot(dx, dy) || 1e-6, cap = H * 0.9;
-      const Lc = cap * Math.tanh(L / cap);
+      const L = Math.hypot(dx, dy) || 1e-6, cap = H * 0.7;
+      const Lc = cap * Math.tanh(0.85 * L / cap);
       dx = dx / L * Lc; dy = dy / L * Lc;
       const nx = -dy / Lc, ny = dx / Lc;            // perpendicular, for thinning the stretched neck
       const sig = W * (0.30 + 0.12 * Math.min(Lc / H, 1));
@@ -274,7 +274,7 @@
         tx[n] = dx * f - nx * perp * thin * f * (1 - w);
         ty[n] = dy * f - ny * perp * thin * f * (1 - w);
       }
-      sT = 1 + Math.min(Math.max(-dy / H, 0), 0.6) * 0.12;   // pulling up stretches a bit
+      sT = 1 + Math.min(Math.max(-dy / H, 0), 0.6) * 0.08;   // pulling up stretches a bit
     } else {
       // 꾹: squash + a soft dent under the finger with dough bulging around it
       const held = Math.min((performance.now() - downT) / 180, 1);

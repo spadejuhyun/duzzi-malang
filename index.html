@@ -52,7 +52,7 @@
   // ---------- mesh / physics settings ----------
   const COLS = 26, ROWS = 32;            // grid cells
   const K_BOTTOM = 300, K_TOP = 200;     // spring stiffness (head wobbles slower → jelly)
-  const DAMP = 4.2;                      // low damping → several wobbles on release
+  const DAMP = 7;                        // a few soft wobbles on release
   const K_NEIGHBOR = 140;                // couples neighbors so wobble travels like a wave
   const STEP = 1 / 240;
 
@@ -291,10 +291,10 @@
 
   function step(dt) {
     // global squash/stretch
-    sv += (420 * (sT - s) - 7.5 * sv) * dt; s += sv * dt;
+    sv += (420 * (sT - s) - 11 * sv) * dt; s += sv * dt;
     if (s < 0.72) { s = 0.72 + (s - 0.72) * 0.3; sv *= 0.5; }
     if (s > 1.3)  { s = 1.3 + (s - 1.3) * 0.3;  sv *= 0.5; }
-    tiltV += (-160 * tilt - 4 * tiltV) * dt; tilt += tiltV * dt;
+    tiltV += (-160 * tilt - 6 * tiltV) * dt; tilt += tiltV * dt;
     // vertices
     for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) {
       const n = j * NX + i;
